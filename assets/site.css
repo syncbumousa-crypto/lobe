@@ -252,3 +252,17 @@ footer{ border-top:1px solid var(--line); padding-block:clamp(36px,6vh,64px) 28p
 /* أسماء المنتجات بخط العناوين وكشيدته */
 .app .nm{ font-family:"Heliopolis","Newsreader",serif; font-weight:800; font-size:17px; font-feature-settings:"swsh" 1; }
 html[lang="en"] .app .nm{ font-family:"Newsreader",serif; font-weight:600; font-feature-settings:normal; }
+
+/* ═══ النسخة الفاتحة ═══ */
+html[lang="ar"] .pill#theme{ font-family:"PlexAR",sans-serif; font-size:12.5px; letter-spacing:0; }
+:root[data-theme="light"]{ color-scheme:light;
+  --paper:#f0f0f3; --paper-2:#e8e8ed; --ink:#1d1d1f; --dim:#6e6e73; --line:#d2d2d7; --card:#ffffff;
+  --accent:#0066cc; --accent-ink:#ffffff; }
+:root[data-theme="light"] .hero-dark{ background:#f0f0f3; color:#1d1d1f; }
+:root[data-theme="light"] .hero-dark::after{ background:none !important; }
+:root[data-theme="light"] .hero .lead{ color:#6e6e73; }
+:root[data-theme="light"] .app .icon, :root[data-theme="light"] .page-hero .logo,
+:root[data-theme="light"] .app .icon svg, :root[data-theme="light"] .page-hero .logo svg{ color:#1d1d1f; }
+:root[data-theme="light"] .btn.solid{ color:#fff; }
+:root[data-theme="light"] .prose p{ color:#424245; }
+:root[data-theme="light"] .top, :root[data-theme="light"] .navin{ background:rgba(255,255,255,.72); }

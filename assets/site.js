@@ -47,7 +47,7 @@
     for (var i = 1; i < NAV.length; i++)
       h += '<a href="' + NAV[i][0] + '"' + (NAV[i][3] === page ? ' aria-current="page"' : '') + ' data-en="' + NAV[i][2] + '">' + NAV[i][1] + '</a>';
     h += '</nav><button class="pill menu" id="menu" type="button" aria-expanded="false" aria-controls="links" data-en="MENU">القائمة</button>'
-      + '<button class="pill" id="lang" type="button">EN</button></div>';
+      + '<button class="pill" id="theme" type="button"></button><button class="pill" id="lang" type="button">EN</button></div>';
     return h;
   }
   function footer(){
@@ -62,6 +62,19 @@
   if (top){ top.className = 'nav'; top.innerHTML = header(); }
   if (foot){ foot.innerHTML = footer(); }
   paintMarks();
+
+  /* النسخة الفاتحة والداكنة: الداكنة هي الأصل، والزر يبدّل ويُحفظ الاختيار */
+  var themeBtn = document.getElementById('theme');
+  function themeLabel(){ if (!themeBtn) return;
+    var light = document.documentElement.getAttribute('data-theme') === 'light', ar = document.documentElement.lang !== 'en';
+    themeBtn.textContent = light ? (ar ? 'داكن' : 'DARK') : (ar ? 'فاتح' : 'LIGHT');
+    themeBtn.setAttribute('aria-label', ar ? 'تبديل النسخة الفاتحة والداكنة' : 'Toggle light and dark'); }
+  function setTheme(t, remember){ document.documentElement.setAttribute('data-theme', t); themeLabel();
+    document.dispatchEvent(new Event('lobe:theme')); if (remember){ try{ localStorage.setItem('lobe-theme', t); }catch(e){} } }
+  var savedTheme = null; try{ savedTheme = localStorage.getItem('lobe-theme'); }catch(e){}
+  setTheme(savedTheme === 'light' ? 'light' : 'dark', false);
+  if (themeBtn) themeBtn.addEventListener('click', function(){ setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true); });
+  document.addEventListener('lobe:lang', themeLabel);
 
   var menu = document.getElementById('menu');
   if (menu) menu.addEventListener('click', function(){
